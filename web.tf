@@ -15,7 +15,7 @@ resource "yandex_vpc_security_group" "lb" {
   egress {
     protocol       = "TCP"
     port           = 8080
-    v4_cidr_blocks = [local.cidr]
+    v4_cidr_blocks = [local.cidr, "10.44.1.0/24"]
   }
 }
 resource "yandex_vpc_security_group" "web" {
@@ -41,6 +41,7 @@ resource "yandex_vpc_security_group" "web" {
 resource "yandex_compute_instance" "web" {
   count              = 2 * local.web
   name               = "${var.prefix}-web-${count.index + 1}"
+  zone               = count.index == 0 ? var.zone : "ru-central1-d"
   hostname           = "${var.prefix}-web-${count.index + 1}"
   platform_id        = "standard-v3"
   service_account_id = local.jobs == 1 ? yandex_iam_service_account.sa["proxy"].id : null
@@ -57,7 +58,7 @@ resource "yandex_compute_instance" "web" {
     }
   }
   network_interface {
-    subnet_id          = yandex_vpc_subnet.lab.id
+    subnet_id          = count.index == 0 ? yandex_vpc_subnet.lab.id : yandex_vpc_subnet.second[0].id
     nat                = false
     security_group_ids = [yandex_vpc_security_group.web[0].id]
   }
@@ -75,7 +76,7 @@ resource "yandex_alb_target_group" "web" {
   dynamic "target" {
     for_each = yandex_compute_instance.web
     content {
-      subnet_id  = yandex_vpc_subnet.lab.id
+      subnet_id  = target.value.network_interface[0].subnet_id
       ip_address = target.value.network_interface[0].ip_address
     }
   }

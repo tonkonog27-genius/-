@@ -131,18 +131,18 @@ resource "yandex_compute_instance_group" "workers" {
       initialize_params {
         image_id = data.yandex_compute_image.ubuntu.id
         size     = 10
-        type     = "network-ssd"
+        type     = "network-hdd"
       }
     }
     network_interface {
       network_id         = yandex_vpc_network.lab.id
-      subnet_ids         = [yandex_vpc_subnet.lab.id]
+      subnet_ids         = [yandex_vpc_subnet.second[0].id]
       security_group_ids = [yandex_vpc_security_group.worker[0].id]
       nat                = false
     }
     metadata = { user-data = local.worker_init }
   }
-  allocation_policy { zones = [var.zone] }
+  allocation_policy { zones = ["ru-central1-d"] }
   deploy_policy {
     max_unavailable = 1
     max_expansion   = 0
@@ -165,7 +165,7 @@ resource "yandex_compute_instance_group" "workers" {
         folder_id   = var.folder_id
         metric_name = "queue.messages.stored_count"
         labels      = { queue = reverse(split("/", yandex_message_queue.tasks[0].id))[1] }
-        target      = 4
+        target      = 15
       }
     }
   }

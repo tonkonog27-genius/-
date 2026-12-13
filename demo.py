@@ -94,7 +94,7 @@ def experiment(mode):
     if depth or len(active) != 1 or total != 1:
         raise RuntimeError("Сначала нужна одна ВМ и пустая очередь")
     if mode == "load":
-        jobs = {send(i, 20): i for i in range(1, 49)}
+        jobs = {send(i, 20): i for i in range(1, 29)}
         return wait_results(jobs)
     vm = active[0]
     old = vm["instanceId"]

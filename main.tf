@@ -76,7 +76,7 @@ resource "yandex_vpc_security_group" "probe" {
   }
   egress {
     protocol       = "ANY"
-    v4_cidr_blocks = [local.cidr]
+    v4_cidr_blocks = [local.cidr, "10.44.1.0/24"]
   }
 }
 resource "yandex_compute_instance" "probe" {
