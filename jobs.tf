@@ -41,6 +41,7 @@ resource "yandex_message_queue" "tasks" {
   message_retention_seconds  = 86400
 }
 resource "yandex_storage_bucket" "results" {
+  folder_id     = var.folder_id
   count         = local.jobs
   bucket        = "${var.prefix}-results-${var.folder_id}"
   force_destroy = true
@@ -129,8 +130,8 @@ resource "yandex_compute_instance_group" "workers" {
     boot_disk {
       initialize_params {
         image_id = data.yandex_compute_image.ubuntu.id
-        size     = 15
-        type     = "network-hdd"
+        size     = 10
+        type     = "network-ssd"
       }
     }
     network_interface {

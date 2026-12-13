@@ -37,7 +37,7 @@ locals {
   web    = var.level >= 8 ? 1 : 0
   jobs   = var.level == 10 ? 1 : 0
   cidr   = "10.44.0.0/24"
-  client = ["${var.client_ip}/32"]
+  client = [var.cloud_shell ? "185.206.167.0/24" : "${var.client_ip}/32"]
   admin  = { name = "ubuntu", sudo = "ALL=(ALL) NOPASSWD:ALL", shell = "/bin/bash", ssh_authorized_keys = [trimspace(file(pathexpand(var.ssh_key)))] }
   login  = "#cloud-config\n${yamlencode({ users = [local.admin] })}"
 }
@@ -118,4 +118,9 @@ output "lab" {
     folder    = var.folder_id
     level     = var.level
   }
+}
+
+variable "cloud_shell" {
+  type    = bool
+  default = false
 }
