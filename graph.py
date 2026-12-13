@@ -21,7 +21,7 @@ def render(path):
         out.append(f'<path d="M{xs[i]} 80V455" stroke="#e0e7ef"/>')
         out.append(f'<text x="{xs[i]}" y="481" text-anchor="middle">{ts[i]:%H:%M:%S}</text>')
     for top, color, label, values in [
-        (85,"#1562b8","Сообщения в очереди и в обработке", [int(r["ready"])+int(r["inflight"]) for r in rows]),
+        (85,"#1562b8","Размер очереди по ApproximateNumberOfMessages", [int(r["ready"]) for r in rows]),
         (300,"#008369","Работающие ВМ", [int(r["running"]) for r in rows])]:
         cap = max(max(values),3)
         out.append(f'<text x="70" y="{top-12}" fill="{color}" font-weight="bold">{label}</text>')

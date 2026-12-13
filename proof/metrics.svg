@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="510" viewBox="0 0 960 510">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#192f4c" font-size="15">
+<text x="54" y="33" font-weight="bold" font-size="20">Очередь и обработчики · 13.12.2026 · МСК</text>
+<path d="M70.0 80V455" stroke="#e0e7ef"/>
+<text x="70.0" y="481" text-anchor="middle">18:43:39</text>
+<path d="M179.6551724137931 80V455" stroke="#e0e7ef"/>
+<text x="179.6551724137931" y="481" text-anchor="middle">18:44:32</text>
+<path d="M380.3448275862069 80V455" stroke="#e0e7ef"/>
+<text x="380.3448275862069" y="481" text-anchor="middle">18:46:09</text>
+<path d="M556.2068965517242 80V455" stroke="#e0e7ef"/>
+<text x="556.2068965517242" y="481" text-anchor="middle">18:47:34</text>
+<path d="M707.2413793103449 80V455" stroke="#e0e7ef"/>
+<text x="707.2413793103449" y="481" text-anchor="middle">18:48:47</text>
+<path d="M783.7931034482758 80V455" stroke="#e0e7ef"/>
+<text x="783.7931034482758" y="481" text-anchor="middle">18:49:24</text>
+<path d="M910.0 80V455" stroke="#e0e7ef"/>
+<text x="910.0" y="481" text-anchor="middle">18:50:25</text>
+<text x="70" y="73" fill="#1562b8" font-weight="bold">Размер очереди по ApproximateNumberOfMessages</text>
+<text x="50" y="240.0" text-anchor="end">0</text>
+<path d="M70 235.0H910" stroke="#ccd7e4"/>
+<text x="50" y="191.78571428571428" text-anchor="end">9</text>
+<path d="M70 186.78571428571428H910" stroke="#ccd7e4"/>
+<text x="50" y="138.21428571428572" text-anchor="end">19</text>
+<path d="M70 133.21428571428572H910" stroke="#ccd7e4"/>
+<text x="50" y="90.0" text-anchor="end">28</text>
+<path d="M70 85.0H910" stroke="#ccd7e4"/>
+<path d="M70.0 235.0H80.34482758620689V85.0H130.0V90.35714285714286H179.6551724137931V95.71428571428572H254.13793103448276V106.42857142857142H330.6896551724138V122.5H380.3448275862069V133.21428571428572H479.6551724137931V154.64285714285714H506.55172413793105V165.35714285714286H556.2068965517242V176.07142857142856H630.6896551724138V197.5H680.3448275862069V208.21428571428572H707.2413793103449V218.92857142857142H732.0689655172414V218.92857142857142H756.8965517241379V229.64285714285714H783.7931034482758V235.0H835.5172413793103V235.0H885.1724137931035V235.0H910.0V235.0" fill="none" stroke="#1562b8" stroke-width="3"/>
+<text x="70" y="288" fill="#008369" font-weight="bold">Работающие ВМ</text>
+<text x="50" y="455.0" text-anchor="end">0</text>
+<path d="M70 450.0H910" stroke="#ccd7e4"/>
+<text x="50" y="405.0" text-anchor="end">1</text>
+<path d="M70 400.0H910" stroke="#ccd7e4"/>
+<text x="50" y="355.0" text-anchor="end">2</text>
+<path d="M70 350.0H910" stroke="#ccd7e4"/>
+<text x="50" y="305.0" text-anchor="end">3</text>
+<path d="M70 300.0H910" stroke="#ccd7e4"/>
+<path d="M70.0 400.0H80.34482758620689V400.0H130.0V400.0H179.6551724137931V400.0H254.13793103448276V400.0H330.6896551724138V400.0H380.3448275862069V350.0H479.6551724137931V350.0H506.55172413793105V350.0H556.2068965517242V350.0H630.6896551724138V350.0H680.3448275862069V350.0H707.2413793103449V350.0H732.0689655172414V350.0H756.8965517241379V350.0H783.7931034482758V350.0H835.5172413793103V400.0H885.1724137931035V400.0H910.0V400.0" fill="none" stroke="#008369" stroke-width="3"/>
+</g></svg>
